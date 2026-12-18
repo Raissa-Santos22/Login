@@ -41,4 +41,23 @@ class Usuario
         // passo 4 exercutar a query
         $stmt->execute();
     }
+
+    function chkUser($email)
+    {
+        //passo 1 
+        $sql = "SELECT * FROM usuarios WHERE email = :e";
+
+        //passo 2
+        $stmt = $this->pdo->prepare($sql);
+
+        //passo 3 
+        $stmt->bindValue(":e", $email);
+
+        //passo 4 
+        $stmt->execute();
+
+        //passo 5 saber se encontrou o registro
+
+        return $stmt->rowCount() > 0;
+    }
 }
