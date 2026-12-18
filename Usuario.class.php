@@ -1,27 +1,30 @@
-<?php 
-class Usuario {  // classe Usuário
+<?php
+class Usuario
+{  // classe Usuario
     private $id;
     private $nome;
     private $email;
     private $senha;
-    private $pdo; /* Atributos da classe Usuário*/
+    private $pdo; /* Atributos da classe Usuario*/
 
-    function __construct() {
+    function __construct()
+    {
         $dns = "mysql:dbname=usuariopwii;host=localhost";
         $dbUser = "root";
         $dbPass = "";
 
-        // método construtor , serve para que a classe ao ser instanciada,ela já faça coisas
+        // metodo construtor , serve para que a classe ao ser instanciada,ela ja faca coisas
 
-        try{
+        try {
             $this->pdo = new PDO($dns, $dbUser, $dbPass);
             return true;
-        } catch (\Throwable $th){
+        } catch (\Throwable $th) {
             return false;
-        }    
+        }
     }
 
-    function cadastrar($nome, $email, $senha){ // método cadastrar ; atributos email, nome e senha
+    function cadastrar($nome, $email, $senha)
+    { // metodo cadastrar ; atributos email, nome e senha
         // passo 1 criar a query(consulta)
 
         $sql = "INSERT INTO usuarios SET nome = :n, email = :e, senha = :s"; // vai consultar 
@@ -32,11 +35,10 @@ class Usuario {  // classe Usuário
         // passo 3 usar o bindValue
 
         $stmt->bindValue(":n", $nome);
-        $stmt->bindValue(":e",$email);
-        $stmt->bindValue(":s",$senha);
+        $stmt->bindValue(":e", $email);
+        $stmt->bindValue(":s", $senha);
 
         // passo 4 exercutar a query
         $stmt->execute();
     }
 }
-?>

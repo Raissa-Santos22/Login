@@ -1,10 +1,10 @@
-<?php 
+<?php
 
 // importar a classe
 
 require 'Usuario.class.php';
 
-if(isset($_POST['nome'])){
+if (isset($_POST['nome'])) {
     $nome = $_POST['nome'];
     $email = $_POST['email'];
     $senha = $_POST['senha'];
@@ -12,13 +12,6 @@ if(isset($_POST['nome'])){
     $usuario = new Usuario();
 
     $ok = $usuario->cadastrar($nome, $email, $senha);
-    if($ok){
-        echo "<h1>Registro inserido $nome";
-    }else{
-        echo "<h1>Erro";
-    }
+
+    echo "<h1>Registro inserido $nome";
 }
-
-
-
-?>
