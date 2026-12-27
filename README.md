@@ -39,6 +39,11 @@ Criar uma interface simples que recebe informações de um formulário, envia os
 - Registro dos dados no banco de dados.
 - Retorno de mensagem ao usuário após a operação.
 
+## Demonstração : Tela de login
+<p align="center">
+  <img src="screenshots/tela_login.png" height = "400">
+</p>
+
 ## Aprendizados
 - Integração entre front-end e back-end.
 - Conexão PHP com MySQL.
